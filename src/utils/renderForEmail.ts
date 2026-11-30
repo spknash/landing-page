@@ -45,7 +45,22 @@ export function renderForEmail(html: string, opts: Options): string {
       `${attr}="${new URL(path, opts.site).href}"`
   );
 
-  // Embedded videos can't play in email; link to them instead.
+  // Side-by-side social embeds are site-only; the issue supplies a picture of
+  // them in an `.email-only` block instead.
+  out = out.replace(/<div class="embed-pair">[\s\S]*?<\/div>/g, "");
+
+  // The folded "Other" section (personal notes, photos, clips) is site-only:
+  // the email carries the Updates and ends with the link back to the issue.
+  // See `.cursor/rules/newsletters.mdc`.
+  out = out.replace(
+    /<details class="section-fold"[^>]*>[\s\S]*?<\/details>/g,
+    ""
+  );
+
+  // Photo carousels are site-only too.
+  out = out.replace(/<div class="carousel"[^>]*>[\s\S]*?<\/div>/g, "");
+
+  // Embedded videos and posts can't show in email; link to them instead.
   out = out.replace(
     /<iframe[^>]*\bsrc="([^"]+)"[^>]*>(?:\s*<\/iframe>)?/g,
     (_m, src: string) => {
@@ -53,8 +68,23 @@ export function renderForEmail(html: string, opts: Options): string {
         /https:\/\/www\.youtube(?:-nocookie)?\.com\/embed\/([\w-]+).*/,
         "https://www.youtube.com/watch?v=$1"
       );
+      if (src.includes("linkedin.com/embed/")) {
+        const post = src
+          .replace("/embed/feed/update/", "/feed/update/")
+          .replace(/\?.*$/, "");
+        return `<p><a href="${post}">See the post on LinkedIn</a></p>`;
+      }
       return `<p><a href="${watch}">Watch the video</a></p>`;
     }
+  );
+
+  // Embed scripts (e.g. X's widgets.js) do nothing in email.
+  out = out.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "");
+
+  // Self-hosted clips can't play in email either; send readers to the issue.
+  out = out.replace(
+    /<video\b[^>]*>[\s\S]*?<\/video>/g,
+    `<p><a href="${opts.link}">Watch the video on the site</a></p>`
   );
 
   // Responsive and layout attributes mean nothing in email, and intrinsic
@@ -67,7 +97,7 @@ export function renderForEmail(html: string, opts: Options): string {
   return [
     `<p><img src="${opts.heroSrc}" alt="${escapeAttr(opts.heroAlt)}"></p>`,
     out.trim(),
-    `<p><a href="${opts.link}">Read this issue on the site</a></p>`,
+    `<p><a href="${opts.link}">Read the full issue on the site</a></p>`,
   ].join("\n");
 }
 

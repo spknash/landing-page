@@ -1,0 +1,43 @@
+---
+description: How newsletter issues ("Updates") are written, and what goes in the email version versus the site.
+globs: src/content/newsletters/**, src/utils/renderForEmail.ts, src/pages/newsletters/**
+alwaysApply: false
+---
+
+# Newsletter issues ("Updates")
+
+Issues live in `src/content/newsletters/issue-NNN.mdx` and are shown on the site under the nav label **Updates** (URLs stay `/newsletters/...`). Each issue also goes out by email through Buttondown; `src/utils/renderForEmail.ts` turns the rendered issue into the email body.
+
+## The email is the Updates only
+
+**The "Other" section never goes in the email.** An issue has a business part (`## Updates`) and a personal part (Other: trips, photos, clips, jokes). The email carries the Updates and the "Read the full issue on the site" link; Other is for people who open the site.
+
+To make that work, write the Other section like this, as the last thing in the issue:
+
+```mdx
+<details class="section-fold" open>
+<summary>Other</summary>
+
+...everything personal: text, images, video, carousel...
+
+</details>
+```
+
+- On the site it renders as a collapsible section. `open` makes it start expanded, which is the default we want; the reader can fold it away.
+- `renderForEmail` removes any `<details class="section-fold" ...>` block from the email. Do not use a plain `## Other` heading, or the section will be emailed.
+- Keep this behaviour if you touch `renderForEmail.ts`, and check the built `dist/newsletters/rss.xml` to confirm Other is absent from `content:encoded`.
+
+## Other site-only pieces
+
+Email clients cannot run scripts, iframes or video. `renderForEmail` already handles these; follow the same patterns rather than inventing new ones:
+
+- **Social embeds** (`<div class="embed-pair">`, X widget, LinkedIn iframe): removed from the email. Put a screenshot and plain links in a `<div class="email-only">` block next to them; that block is hidden on the site and shown in the email.
+- **Photo carousels** (`<div class="carousel">`): site only.
+- **Self-hosted `<video>`**: becomes a "Watch the video on the site" link.
+- **YouTube iframes**: become a "Watch the video" link.
+
+## Publishing
+
+- Keep `draft: true` until the author explicitly says to publish. Drafts render in `npm run dev` and on Vercel previews, never on the live site or in the feed.
+- Sending the email is a separate, explicit step. Never send without being told to.
+- Do not rename a published issue's file: its URL is how Buttondown tells issues apart.

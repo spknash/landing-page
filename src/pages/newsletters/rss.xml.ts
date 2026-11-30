@@ -53,7 +53,7 @@ export async function GET() {
   }
 
   return rss({
-    title: `${config.site.companyName} · Newsletter`,
+    title: `${config.site.companyName} · Updates`,
     description: "What we got up to this week.",
     site,
     items,
