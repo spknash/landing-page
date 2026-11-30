@@ -45,7 +45,7 @@ export function renderForEmail(html: string, opts: Options): string {
       `${attr}="${new URL(path, opts.site).href}"`
   );
 
-  // Embedded videos can't play in email; link to them instead.
+  // Embedded videos and posts can't show in email; link to them instead.
   out = out.replace(
     /<iframe[^>]*\bsrc="([^"]+)"[^>]*>(?:\s*<\/iframe>)?/g,
     (_m, src: string) => {
@@ -53,9 +53,16 @@ export function renderForEmail(html: string, opts: Options): string {
         /https:\/\/www\.youtube(?:-nocookie)?\.com\/embed\/([\w-]+).*/,
         "https://www.youtube.com/watch?v=$1"
       );
+      if (src.includes("linkedin.com/embed/")) {
+        const post = src.replace("/embed/feed/update/", "/feed/update/");
+        return `<p><a href="${post}">See the post on LinkedIn</a></p>`;
+      }
       return `<p><a href="${watch}">Watch the video</a></p>`;
     }
   );
+
+  // Embed scripts (e.g. X's widgets.js) do nothing in email.
+  out = out.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "");
 
   // Self-hosted clips can't play in email either; send readers to the issue.
   out = out.replace(
