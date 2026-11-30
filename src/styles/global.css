@@ -387,6 +387,22 @@ html:has(.newsletter-page) {
     color: var(--ink);
   }
 
+  /* A whole section that folds away: the summary stands in for its subhead. */
+  & details.section-fold {
+    margin-top: 2em;
+
+    & > summary {
+      font-size: 1.375rem;
+      font-weight: 500;
+      line-height: 1.3;
+      color: var(--ink);
+    }
+
+    &[open] > summary {
+      margin-bottom: 1em;
+    }
+  }
+
   /* A plain table: hairlines between rows, no boxes. */
   & table {
     width: 100%;

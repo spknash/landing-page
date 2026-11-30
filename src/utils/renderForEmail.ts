@@ -49,6 +49,13 @@ export function renderForEmail(html: string, opts: Options): string {
   // them in an `.email-only` block instead.
   out = out.replace(/<div class="embed-pair">[\s\S]*?<\/div>/g, "");
 
+  // Email clients mostly can't fold sections, so a folded section becomes a
+  // plain subhead with its content always showing.
+  out = out.replace(
+    /<details class="section-fold">\s*<summary>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>/g,
+    (_m, title: string, body: string) => `<h2>${title.trim()}</h2>${body}`
+  );
+
   // Photo carousels are site-only too.
   out = out.replace(/<div class="carousel"[^>]*>[\s\S]*?<\/div>/g, "");
 
