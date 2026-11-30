@@ -52,7 +52,7 @@ export function renderForEmail(html: string, opts: Options): string {
   // The folded "Other" section (personal notes, photos, clips) is site-only:
   // the email carries the Updates and ends with the link back to the issue.
   // See `.cursor/rules/newsletters.mdc`.
-  out = out.replace(/<details class="section-fold">[\s\S]*?<\/details>/g, "");
+  out = out.replace(/<details class="section-fold"[^>]*>[\s\S]*?<\/details>/g, "");
 
   // Photo carousels are site-only too.
   out = out.replace(/<div class="carousel"[^>]*>[\s\S]*?<\/div>/g, "");

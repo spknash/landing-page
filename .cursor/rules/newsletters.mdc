@@ -15,7 +15,7 @@ Issues live in `src/content/newsletters/issue-NNN.mdx` and are shown on the site
 To make that work, write the Other section like this, as the last thing in the issue:
 
 ```mdx
-<details class="section-fold">
+<details class="section-fold" open>
 <summary>Other</summary>
 
 ...everything personal: text, images, video, carousel...
@@ -23,8 +23,8 @@ To make that work, write the Other section like this, as the last thing in the i
 </details>
 ```
 
-- On the site it renders as a collapsible section, closed until clicked.
-- `renderForEmail` removes any `<details class="section-fold">` block from the email. Do not use a plain `## Other` heading, or the section will be emailed.
+- On the site it renders as a collapsible section. `open` makes it start expanded, which is the default we want; the reader can fold it away.
+- `renderForEmail` removes any `<details class="section-fold" ...>` block from the email. Do not use a plain `## Other` heading, or the section will be emailed.
 - Keep this behaviour if you touch `renderForEmail.ts`, and check the built `dist/newsletters/rss.xml` to confirm Other is absent from `content:encoded`.
 
 ## Other site-only pieces

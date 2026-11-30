@@ -34,6 +34,6 @@ A line worth setting apart goes in `<PullQuote by="Who said it">...</PullQuote>`
 see issue-003.mdx.
 
 The personal "Other" section goes last, wrapped in
-`<details class="section-fold"><summary>Other</summary> ... </details>` (needs
+`<details class="section-fold" open><summary>Other</summary> ... </details>` (needs
 an `.mdx` file). It is collapsible on the site and left out of the email; see
 `.cursor/rules/newsletters.mdc` and issue-005.mdx.
