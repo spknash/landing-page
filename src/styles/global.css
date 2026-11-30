@@ -397,10 +397,13 @@ html:has(.newsletter-page) {
       line-height: 1.3;
       color: var(--ink);
     }
+  }
 
-    &[open] > summary {
-      margin-bottom: 1em;
-    }
+  /* Same paragraph rhythm inside a folded section as in the rest of the
+     letter. :where() keeps this as weak as the base rule, so images and
+     videos keep their larger margins. */
+  & :where(details.section-fold) > * + * {
+    margin-top: 1.1em;
   }
 
   /* A plain table: hairlines between rows, no boxes. */
