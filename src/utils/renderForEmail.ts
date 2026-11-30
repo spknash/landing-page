@@ -49,6 +49,9 @@ export function renderForEmail(html: string, opts: Options): string {
   // them in an `.email-only` block instead.
   out = out.replace(/<div class="embed-pair">[\s\S]*?<\/div>/g, "");
 
+  // Photo carousels are site-only too.
+  out = out.replace(/<div class="carousel"[^>]*>[\s\S]*?<\/div>/g, "");
+
   // Embedded videos and posts can't show in email; link to them instead.
   out = out.replace(
     /<iframe[^>]*\bsrc="([^"]+)"[^>]*>(?:\s*<\/iframe>)?/g,
