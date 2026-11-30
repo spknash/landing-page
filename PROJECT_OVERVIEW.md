@@ -119,6 +119,7 @@ Build milestones (from the brief):
 - [x] Mission page (`/mission`)
 - [x] Writings: index + post reading layout
 - [x] About page removed
+- [x] Site retitled **Cerebellum Labs**; Mission page kept in the nav but left blank for now (2026-11-30)
 - [x] Jungle branding and outlink removed; site is now **Sahil & Suhaas**, home for the weekly newsletter (2026-10-05)
 - [x] Newsletters collection + `/newsletters` index + letter-style issue page
 - [x] Replace placeholder company name (`companyName` in `astro-paper.config.ts`)

@@ -3,13 +3,9 @@ import { defineAstroPaperConfig } from "./src/types/config";
 export default defineAstroPaperConfig({
   site: {
     url: "https://sahilandsuhaas.com/",
-    companyName: "Sahil & Suhaas",
-    mission: [
-      "Humans have always had a natural drive to make things. For most of history, almost no one got to build what they truly believed in. Most of our time and energy went towards earning a living, leaving little or no time remaining for the things we actually want to build.",
-      "AI presents the opportunity to change this. The capability is already here; but the killer interface still hasn't arrived yet. A very small percent of the world is leveraging this new technology.",
-      "The PC unleashed software for everyone. The browser unleashed the internet for everyone.",
-      "We're building what unleashes machine intelligence for everyone. So anyone can create what they believe in.",
-    ],
+    companyName: "Cerebellum Labs",
+    // Left blank for now: the Mission page and its nav link stay, with no copy.
+    mission: [],
     description:
       "What we believe, what we're writing, and a weekly newsletter on what we've been up to.",
     author: "Suhaas & Sahil",

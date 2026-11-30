@@ -36,17 +36,13 @@ const isActive = (path: string) => {
     aria-label="Primary"
     class="glass-nav flex items-center gap-1 p-1 text-sm"
   >
-    {
-      config.site.mission.length > 0 && (
-        <a
-          href={getRelativeLocaleUrl(locale, "mission")}
-          class="glass-nav-link"
-          class:list={{ "active-nav": isActive("/mission") }}
-        >
-          {t.nav.mission}
-        </a>
-      )
-    }
+    <a
+      href={getRelativeLocaleUrl(locale, "mission")}
+      class="glass-nav-link"
+      class:list={{ "active-nav": isActive("/mission") }}
+    >
+      {t.nav.mission}
+    </a>
     <a
       href={getRelativeLocaleUrl(locale, "writings")}
       class="glass-nav-link"

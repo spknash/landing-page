@@ -55,8 +55,8 @@ export default {
     newsletterSubscribedTitle: "Check your inbox",
     newsletterSubscribedDesc:
       "We sent you a confirmation link. Click it and you're on the list.",
-    newsletterConfirmedTitle: "Thank you for following along!",
-    newsletterConfirmedDesc: "Don't distribute on social media.",
+    newsletterConfirmedTitle: "Thanks for following along!",
+    newsletterConfirmedDesc: "Don't share.",
 
     missionTitle: "Mission",
     missionDesc: "What we believe and the bet we're making now.",
