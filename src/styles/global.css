@@ -276,6 +276,11 @@ html:has(.newsletter-page) {
     }
   }
 
+  /* Stand-ins for embeds that only the email version of an issue shows. */
+  & .email-only {
+    display: none;
+  }
+
   /* Two social posts side by side (an X embed and a LinkedIn iframe). */
   & .embed-pair {
     display: grid;

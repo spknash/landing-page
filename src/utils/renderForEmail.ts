@@ -45,6 +45,10 @@ export function renderForEmail(html: string, opts: Options): string {
       `${attr}="${new URL(path, opts.site).href}"`
   );
 
+  // Side-by-side social embeds are site-only; the issue supplies a picture of
+  // them in an `.email-only` block instead.
+  out = out.replace(/<div class="embed-pair">[\s\S]*?<\/div>/g, "");
+
   // Embedded videos and posts can't show in email; link to them instead.
   out = out.replace(
     /<iframe[^>]*\bsrc="([^"]+)"[^>]*>(?:\s*<\/iframe>)?/g,
