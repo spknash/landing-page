@@ -54,7 +54,9 @@ export function renderForEmail(html: string, opts: Options): string {
         "https://www.youtube.com/watch?v=$1"
       );
       if (src.includes("linkedin.com/embed/")) {
-        const post = src.replace("/embed/feed/update/", "/feed/update/");
+        const post = src
+          .replace("/embed/feed/update/", "/feed/update/")
+          .replace(/\?.*$/, "");
         return `<p><a href="${post}">See the post on LinkedIn</a></p>`;
       }
       return `<p><a href="${watch}">Watch the video</a></p>`;
