@@ -57,6 +57,12 @@ export function renderForEmail(html: string, opts: Options): string {
     }
   );
 
+  // Self-hosted clips can't play in email either; send readers to the issue.
+  out = out.replace(
+    /<video\b[^>]*>[\s\S]*?<\/video>/g,
+    `<p><a href="${opts.link}">Watch the video on the site</a></p>`
+  );
+
   // Responsive and layout attributes mean nothing in email, and intrinsic
   // width/height would make phone photos overflow the message.
   out = out.replace(
