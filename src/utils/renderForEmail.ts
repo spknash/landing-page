@@ -94,7 +94,7 @@ export function renderForEmail(html: string, opts: Options): string {
   return [
     `<p><img src="${opts.heroSrc}" alt="${escapeAttr(opts.heroAlt)}"></p>`,
     out.trim(),
-    `<p><a href="${opts.link}">Read this issue on the site</a></p>`,
+    `<p><a href="${opts.link}">Read the full issue on the site</a></p>`,
   ].join("\n");
 }
 

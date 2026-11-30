@@ -10,7 +10,7 @@ Issues live in `src/content/newsletters/issue-NNN.mdx` and are shown on the site
 
 ## The email is the Updates only
 
-**The "Other" section never goes in the email.** An issue has a business part (`## Updates`) and a personal part (Other: trips, photos, clips, jokes). The email carries the Updates and the "Read this issue on the site" link; Other is for people who open the site.
+**The "Other" section never goes in the email.** An issue has a business part (`## Updates`) and a personal part (Other: trips, photos, clips, jokes). The email carries the Updates and the "Read the full issue on the site" link; Other is for people who open the site.
 
 To make that work, write the Other section like this, as the last thing in the issue:
 
